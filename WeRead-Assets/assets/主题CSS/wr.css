@@ -1,0 +1,287 @@
+/*
+ * 阅读器的基准样式
+ * @author ayangxu<ayangxu@tencent.com>
+ */
+
+h1,h2,h3,h4,h5,h6 {
+    text-indent:0!important
+}
+
+h2 span{
+    text-indent:0!important
+}
+
+h1 {
+    font-size: 1.5em;
+}
+
+h2 {
+    font-size: 1.4em;
+}
+
+h3 {
+    font-size: 1.3em;
+}
+
+h4 {
+    font-size: 1.2em;
+}
+
+h5 {
+    font-size: 1.1em;
+}
+
+h6 {
+    font-size: 1em;
+}
+
+b,strong {
+    font-weight: bold;
+}
+
+p {
+    margin: 0;
+}
+
+i,em {
+    font-style: italic;
+}
+
+center {
+    text-align: center;
+}
+
+code,pre,blockquote {
+    font-family: monospace;
+    text-align: left;
+}
+
+blockquote {
+    hyphens: none;
+    font-size: 0.9em;
+}
+
+del {
+    text-decoration: line-through;
+}
+
+a {
+	color: #2262a3;
+    text-decoration: underline;
+}
+
+ul {
+    list-style: disc;
+}
+
+ol {
+    list-style: decimal;
+}
+
+li {
+    margin: 0;
+}
+
+hr {
+    width: 100%;
+    height: 1px;
+    background-color: black;
+    margin: 0.5em auto;
+}
+
+u {
+	text-decoration: underline;
+}
+
+small {
+	font-size: smaller;
+}
+
+sub {
+	font-size: 0.8em;
+	vertical-align: sub;
+}
+
+sup {
+	font-size: 0.8em;
+	vertical-align: super;
+}
+
+/* 以下样式强制覆盖 */
+
+/* 版权信息 */
+.copyRightTitle {
+    font-family: 思源宋体 !important;
+    font-size: 1.5em !important;
+    color: #373737 !important;
+}
+
+/* 标题
+.preface {
+    font-size: 1.5em !important;
+    font-family: 思源宋体 !important;
+} */
+
+.firstTitle {
+    font-size: 1.5em !important;
+    font-family: 思源粗体 !important;
+    line-height: 1em !important;
+}
+
+.secondTitle {
+    font-size: 1.4em !important;
+    margin-top: 0.83em !important;
+    font-family: 思源粗体 !important;
+    line-height: 1em !important;
+}
+
+.thirdTitle {
+    font-size: 1.3em !important;
+    margin-top: 1em !important;
+    font-family: 思源粗体 !important;
+    line-height: 1.1em !important;
+}
+
+.fourthTitle {
+    font-size: 1.2em !important;
+    margin-top: 1.33em !important;
+    font-family: 思源粗体 !important;
+    line-height: 1.2em !important;
+
+}
+
+.fifthTitle {
+    font-size: 1.1em !important;
+    margin-top: 1.67em !important;
+    font-family: 思源粗体 !important;
+    line-height: 1.4em !important;
+
+}
+
+.sixthTitle {
+    font-size: 1em !important;
+    margin-top: 2.33em !important;
+    font-family: 思源粗体 !important;
+    line-height: 1.6em !important;
+}
+
+.wrTitleBold {
+  font-family: 思源粗体 !important;
+  font-weight: normal !important;
+}
+
+/* 图片下的文字 */
+.eepub-single-image-title {
+    font-size: 0.75em !important;
+    line-height: 1.4em !important;
+    font-family: 方正仿宋 !important;
+    text-align: center !important;
+    margin: 0.4em 0.4em 1em 0.4em !important;
+    color: gray !important;
+    img-desc: 1;
+}
+
+/* 首字加大 */
+.ftext {
+    float: left !important;
+    margin: 0em !important;
+    font-size: 2.4em !important;
+    font-weight: normal !important;
+}
+
+/* 引用 */
+.conQuot {
+    font-weight: normal !important;
+    margin: 0 0 0.2em 0 !important;
+    font-family: 方正仿宋 !important;
+}
+
+/* 副标题 缩进 */
+.subHead{
+    text-indent: 2em !important;
+}
+
+.qqreader-fullimg, img[isfullpage="1"], img[isFullPage="1"] {
+    qrfullpage: 1;
+}
+
+img[keepFit="1"], img[keepfit="1"] {
+    qrfullpage: 2;
+}
+
+img[align="left"] {
+    float: left;
+    margin-right: 3px;
+}
+
+img[align="right"] {
+    float: right;
+    margin-left: 3px;
+}
+
+.border p {
+    margin: 0 !important;
+}
+
+.border p:first-child {
+    margin-top: 1em !important;
+}
+
+.border p:last-child {
+    margin-bottom: 1em !important;
+}
+
+.border-1 p {
+    margin: 0 !important;
+}
+
+.border-1 p:first-child {
+    margin-top: 1em !important;
+}
+
+.border-1 p:last-child {
+    margin-bottom: 1em !important;
+}
+
+.border-2 p {
+    margin: 0 !important;
+}
+
+.border-2 p:first-child {
+    margin-top: 1em !important;
+}
+
+.border-2 p:last-child {
+    margin-bottom: 1em !important;
+}
+
+.qrbodyPic {
+    page-break-inside: avoid;
+}
+
+/*
+h1[id], h1[name],
+h2[id], h2[name],
+h3[id], h3[name],
+h4[id], h4[name],
+h5[id], h5[name],
+h6[id], h6[name] {
+    page-break-before: auto;
+}
+*/
+
+pre, code {
+    font-size: 0.7em !important;
+    margin-left: 1em !important;
+    margin-right: 1em !important;
+    background-color: rgba(0, 0, 0, 0.05) !important;
+}
+
+blockquote p {
+    text-indent: 0 !important;
+}
+
+/* 采用自定义属性  如果img不为float 则宽度填满屏幕, 否则保持不变 */
+img.width100, img.width90, img.width80, img.width70, img.width60, img.width50 {
+    --width-expand: normal;
+}

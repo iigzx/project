@@ -1,0 +1,8 @@
+# 中间解包物 / 临时文件不入库
+tmp/
+out/
+*.pyc
+__pycache__/
+.DS_Store
+__MACOSX/
+._*

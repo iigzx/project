@@ -1,0 +1,41 @@
+# WeRead-Assets
+
+微信读书 Android 10.3.1（`com.tencent.weread`）素材提取：阅读背景、字体、排版 CSS。
+附带一份可复用的接口文档与提取脚本。
+
+## 目录
+
+```
+├── AGENTS.md                       项目红线 + 速查
+├── README.md                       本文件
+├── WORKLOG.md                      进展 / 未解决问题
+├── docs/
+│   ├── API-素材提取接口.md           ★ 接口与映射唯一权威
+│   ├── font_list_snapshot_*.json    字体列表 API 快照
+│   └── 素材提取报告.md               提取结果清单
+├── tools/
+│   └── extract.py                   提取脚本（纯标准库）
+└── assets/
+    ├── 阅读背景/                     4 主题 × 4 色温，3180×3180 JPG
+    │   ├── paper/  sky/  sand/  moon/
+    │   └── 原始下载包/              官方 zip 原件
+    ├── 字体/
+    │   ├── (APK 内嵌 13 款)
+    │   ├── 补字包/                   patch_*.ttf（非完整字体）
+    │   ├── 云字体包/                 思源宋/黑、方正清刻本悦宋、EB Garamond
+    │   └── CDN字体包地址清单.txt     dex 挖出的 34 个旧地址
+    ├── 分享与笔记背景/               笔记纸 5 色 + 进度分享卡 + 藏书票
+    ├── 主题CSS/                      wr.css / wr_mp.css / 编辑器样式
+    └── 预览/                         字体样张 + 背景预览拼图
+```
+
+## 快速复用
+
+```bash
+python3 tools/extract.py fonts-list          # 拉最新字体清单
+python3 tools/extract.py font syht           # 下载+解包思源黑体
+python3 tools/extract.py backgrounds         # 下载 4 套阅读背景
+python3 tools/extract.py embedded <APK路径>  # 从 APK 解内嵌字体/CSS
+```
+
+详见 `docs/API-素材提取接口.md`。

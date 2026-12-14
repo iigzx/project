@@ -1,0 +1,12 @@
+.wr-translation {
+    display: none !important;
+    wr-translate: normal;
+}
+
+.wr-traditional {
+    wr-cht2s: traditional;
+}
+.wr-simplified {
+	display: none !important;
+    wr-cht2s: simplified;
+}
