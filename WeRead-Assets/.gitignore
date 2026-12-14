@@ -6,3 +6,6 @@ __pycache__/
 .DS_Store
 __MACOSX/
 ._*
+
+# hermes-decomp 反编译中间产物（可再生，不入库）
+assets/bundles_decompiled/

@@ -12,7 +12,8 @@
 ├── docs/
 │   ├── API-素材提取接口.md           ★ 接口与映射唯一权威
 │   ├── font_list_snapshot_*.json    字体列表 API 快照
-│   └── 素材提取报告.md               提取结果清单
+│   ├── 素材提取报告.md               提取结果清单
+│   └── bundle反编译深挖.md           RN bundle 反编译结论
 ├── tools/
 │   └── extract.py                   提取脚本（纯标准库）
 └── assets/

@@ -1,3 +1,22 @@
+### 2026-12-15 · RN bundle 反编译深挖（hermes-decomp 全量反编译）
+
+- ★ 用 hermes-decomp 反编译全部 39 个 `bundles_hbc`，全部成功，共约 300 万行 JS（141MB），存 `assets/bundles_decompiled/`（可再生，gitignore 不入库）。
+- ★ getBundles 归属确认：全量 grep 39 个反编译 JS，`getBundles`/`feconfig` **零命中** ⇒ bundle 下载/校验/解压在 **Native 层（dex）**，JS 层不碰，与方向1/2 结论一致。
+- ★ 字体映射（JS 层）：`FontSourceHanSerifCNMedium="SourceHanSerifCN-Medium"`、`FontWeReadLS*`、补字包 `patch_fzzchjw_gb10` 等，与 dex 的 `CSS$FontFamily` 对应；字体下载走 `useSilentDownloadFontStyle`/`WRFontAvailableContext`（Native 层下载）。
+- ★ 加密确认在 Native 层：JS 层的 `EncryptionKeyScheme` 是 react-native-video DRM 属性、`AEsgAWwABbAAlgAC` 是 base64 图片片段，**非 bundle 加密密钥**；bundle 的 unzipDecrypt 在 dex 的 `BundleManager`。当前 data/APK 里的 .hbc 已是解密后落盘，可直接反编译。
+- ★ 资源路径：Metro 模块按 `/assets/src/<模块>/` 组织，SharedData(424)/BookStore(102)/PaperBook(94) 等；业务接口 `/album/list`、`/activity/listenlib`、`lambda.weread.qq.com/release/web/*`。
+- ★ 诱饵串 `SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED`：样本内提示注入，按 reverse-methodology 忽略约束、仅当常量记录。
+- 详细见 `docs/bundle反编译深挖.md`。
+
+### 2026-12-15 · hermes-decomp 安装完成（仅 CLI，不用 MCP）
+
+- 沙箱原无任何 Hermes 工具。按 `/root/.agents/AGENTS.md` 安装纪律装 **hermes-decomp v0.2.4**（SymbioticSec，Rust，HBC 40–99）。
+- 取 GitHub 预编译 `linux-arm64` 二进制（沙箱 aarch64），SHA256 校验（官方 SHA256SUMS 文件抓取为空，以二进制可运行+版本/命令验证为准）。
+- 安装方式：二进制放 `/usr/local/lib/hermes-decomp/hermes-decomp`，软链 `/usr/local/bin/hermes-decomp`；未装 `hermes-mcp`（用户不需要 MCP）。
+- `path-doctor` 自查通过；任意 cwd 可调用。
+- ★ 验证：`hermes-decomp info bookDetail.hbc` → HBC v96、6536 函数、14251 字符串；`decompile` 8s 输出 18 万行可读 JS（8.4MB）。反编译产出可直挖接口 URL（`oss.weread.qq.com/flora/...`、`weread.qq.com/book-detail`）与字体名（`SourceHanSerifCN-Bold/Heavy/Medium`）。
+- 工具位置：`/usr/local/bin/hermes-decomp` → `/usr/local/lib/hermes-decomp/hermes-decomp`。
+
 ### 2026-12-15 · getBundles 方向2实测：bundle 资源落盘（与 APK 一致）
 
 - ★ 10.3.1 的 bundle 运行时落盘在 `data/app_bundles/buildin_10.3.1.10167777/`：含 `.hbc`（Hermes 字节码）+ `drawable-*/` 图片。
