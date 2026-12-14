@@ -226,4 +226,18 @@ done
 - 会员卡：`app/assets/membership/complimentary_card.png` / `paying_card.png`
 - 勋章：`app/assets/medalsV4/`
 - 朗读 TTS：`app/assets/tts/wxtts_offline_resource4.zip`
-- RN bundle：`feconfig/getBundles`（返回 50 字节，需进一步解析）
+- RN bundle：`feconfig/getBundles`（需 UA `WeRead/<ver> Android`，当前返回空清单，见 §8）
+
+## 8. bundle（RN 页面资源）获取
+
+`/feconfig/getBundles` 接口当前对所有版本都返回空 `result`（UA 已破解，见 §方向 1 实测）。**bundle 产物不靠这个接口**，直接从 APK / App data 取：
+
+| 版本 | 位置 | 格式 | 取法 |
+|---|---|---|---|
+| 10.3.1 | APK `assets/*.hbc`；运行时落盘 `data/app_bundles/buildin_10.3.1.10167777/*.hbc` | **Hermes 字节码**（魔数 `c6 1f bc 03`） | `unzip -p APK 'assets/*.hbc'`；两者 sha256 一致 |
+| 6.3.0 | APK `assets/*.bundle` | **明文 JS**（webpack `__d(function(g,r,i,a,m,e,d){...`） | `unzip -p APK 'assets/*.bundle'`，可直接 grep |
+
+- hbc 是 Hermes 编译的字节码，沙箱无 `hermes-dec`；要读 JS 逻辑需装反汇编工具。
+- 6.3.0 的 `.bundle` 是明文 JS，可 grep 页面逻辑与内嵌图片 URL（`rescdn.qqmail.com/weread/cover/…`、`weread-1258476243.cos.ap-shanghai.myqcloud.com/app/assets/…`）。
+- App data 路径 `app_bundles/buildin_<版本>/` 下还有 `drawable-*` 图片（RN 页面用），与 APK `assets/assets/drawable-*` 同源。
+- 项目已提取：`assets/bundles_hbc/`（39 个）、`assets/bundles_6.3.0/`（74 个）。

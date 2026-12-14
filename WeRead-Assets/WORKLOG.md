@@ -1,3 +1,22 @@
+### 2026-12-15 · getBundles 方向2实测：bundle 资源落盘（与 APK 一致）
+
+- ★ 10.3.1 的 bundle 运行时落盘在 `data/app_bundles/buildin_10.3.1.10167777/`：含 `.hbc`（Hermes 字节码）+ `drawable-*/` 图片。
+- 抽样对比：data 里的 `bookDetail.hbc` 与 10.3.1 APK 内 `assets/bookDetail.hbc` **sha256 完全一致**（d6cd85c6…）⇒ data 的 buildin 目录就是 APK 内嵌那批，直接解 APK 即可，不必逐个从 data 搬。
+- 已提取到项目 `assets/bundles_hbc/`（39 个，30MB）。**hbc = Hermes 字节码**，沙箱无 hermes-dec，需反汇编才能读 JS；后续可装 `hermes-dec` 或换在线工具。
+- ★ 旧版 6.3.0 的 RN bundle 是**明文 JS**（webpack `__d(function(g,r,i,a,m,e,d){...` 格式），已提取 `assets/bundles_6.3.0/`（74 个，12MB）。可直接 grep JS 源码，内含页面逻辑与图片资源 URL（rescdn.qqmail.com/weread/cover/…、COS 路径）。接口仍在 dex（已挖完），bundle 里只暴露资源 URL。
+- `app_bundles/font/` 里的 5 个 ttf = `assets/assets/raw/` 的补字包，与 APK 一致；`common`/`patch` 为空。
+- 结论：getBundles 接口当前空清单，但 bundle 产物可从 APK/data 直接取，方向2 完成。
+
+### 2026-12-15 · getBundles 方向1实测（UA 破解成功，清单为空）
+
+- ★ 服务端按 **User-Agent** 校验版本，魔法格式 = `WeRead/<version> Android`（大小写/顺序敏感）。
+  - `WeRead/10.3.1 Android` / `WeRead/6.3.0 Android` / `WeRead/1.8.8 Android` → `{"succ":1,"result":[]}`（通过校验）
+  - `weread/10.3.1` / `weread/10.3.1 (Android; 36)` / `com.tencent.weread/10.3.1` 等 → `{"error":"invalid app version","succ":0}`
+- 真实 UA 来自 `WRRequestUAInterceptor`（日志证据：`files/log/wr.log` 里 retrofit 请求前会过这个拦截器；dex4 有字符串 `Android WeRead`）。
+- 但所有版本 `result` 都为空 ⇒ 清单接口在 2026-12 时点已不下发 bundle（可能全内置/已下线/需额外参数或登录态 `accessToken`）。方向1 到「接口可用」为止，拿不到数据。
+- 墨水屏 data `/storage/3F59-957B/data/` 用 MT MCP 可读（沙箱直连不可见）；当前只有登录页初始化数据，无 `bundles/` 目录；日志显示 eink 版 1.8.8 走 `weread-1258476243.cos.ap-shanghai.myqcloud.com/eink/mpResource/*` 与 `pkg/105/mpResource/*` 拉 JS/CSS。
+- ★ 旧版 6.3.0 APK（`/storage/emulated/0/MT2/mcp/微信/微信读书-6.3.0(10155712).apk`）把 RN bundle **直接内嵌在 `assets/*.bundle`**（几十个，含 bookDetail.bundle 906KB、community.bundle 1.2MB 等）；10.3.1 改成运行时下载+加密。要 bundle 资源优先取旧版 APK 里的现成 `.bundle`。
+
 ### 2026-12-15 · 项目规范化 + GitHub 上传
 
 - 项目从 `/workspace/RE/微信读书素材提取` 迁到 `/workspace/project/WeRead-Assets/`（多项目容器下的一个标准项目子目录）。

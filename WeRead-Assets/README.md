@@ -26,8 +26,13 @@
     │   └── CDN字体包地址清单.txt     dex 挖出的 34 个旧地址
     ├── 分享与笔记背景/               笔记纸 5 色 + 进度分享卡 + 藏书票
     ├── 主题CSS/                      wr.css / wr_mp.css / 编辑器样式
+    ├── bundles_hbc/                  10.3.1 RN bundle（Hermes 字节码，39 个）
+    ├── bundles_6.3.0/                6.3.0 RN bundle（明文 JS，74 个）
     └── 预览/                         字体样张 + 背景预览拼图
 ```
+
+> `bundles_*` 是 RN 页面资源，见 `docs/API-素材提取接口.md` §8。
+> 接口 `feconfig/getBundles` 当前返回空清单，bundle 直接从 APK/data 取。
 
 ## 快速复用
 
