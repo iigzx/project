@@ -1,13 +1,19 @@
 # WeRead-Assets
 
-微信读书 Android 10.3.1（`com.tencent.weread`）素材提取：阅读背景、字体、排版 CSS。
-附带一份可复用的接口文档与提取脚本。
+> 版本 **v1.0.0** · 微信读书 Android **10.3.1**（`com.tencent.weread`）
+
+微信读书素材提取：阅读背景、字体、排版 CSS、RN bundle、隐藏资源。
+附带可复用的接口文档、提取脚本、版本升级维护指南。
+
+**一句话用法**：想要背景/字体 → 直接去 `assets/`；想下别的字体 → `python3 tools/extract.py fonts-list`；版本升级了 → 看 `docs/维护-版本升级后重新取素材.md`。
 
 ## 目录
 
 ```
 ├── AGENTS.md                       项目红线 + 速查
 ├── README.md                       本文件
+├── CHANGELOG.md                    版本变更
+├── VERSION                         当前版本号
 ├── WORKLOG.md                      进展 / 未解决问题
 ├── docs/
 │   ├── API-素材提取接口.md           ★ 接口与映射唯一权威
@@ -53,3 +59,15 @@ python3 tools/extract.py embedded <APK路径>  # 从 APK 解内嵌字体/CSS
 ```
 
 详见 `docs/API-素材提取接口.md`。
+
+## 发布（Release）
+
+| 版本 | 日期 | 下载 |
+|---|---|---|
+| v1.0.0 | 2026-12-15 | `WeRead-Assets-v1.0.0.zip`（见仓库 Releases） |
+
+Release 压缩包**不含** `assets/bundles_decompiled/`（141MB 反编译 JS，可用 hermes-decomp 再生成）。
+
+## 免责
+
+素材版权归腾讯及各字体厂商所有，本项目仅记录提取方法与公开接口，产出的素材仅供个人学习研究，请勿商用或再分发。
